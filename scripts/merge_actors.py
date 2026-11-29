@@ -100,6 +100,11 @@ def main():
     eu_rows = load(args.eu)
     print(f"日系 {len(jp_rows)} 条 / 欧美 {len(eu_rows)} 条")
 
+    # 给源记录打 src 标记（页面 --merged 模式靠它区分日系/欧美）
+    for a in jp_rows:
+        a["src"] = "jp"
+    for a in eu_rows:
+        a["src"] = "eu"
     jp = {a["key"]: a for a in jp_rows}
     eu = {a["key"]: a for a in eu_rows}
     overlap = set(jp) & set(eu)

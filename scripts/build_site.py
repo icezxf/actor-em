@@ -177,7 +177,7 @@ def compact_avatar(url: str) -> str:
     return url
 
 
-def build_rows(rows: list[dict], src: str = "jp"):
+def build_rows(rows: list[dict], src: str = "jp", src_field: bool = False):
     """返回 (索引行, 详情分片)。详情分片只存 [简介, 主页]，按 id 取模分桶。
 
     src: jp / eu，写进每行末列供前端筛选。两批数据合并时 id 要错开，
@@ -205,7 +205,7 @@ def build_rows(rows: list[dict], src: str = "jp"):
             "|".join((a.get("aliases") or [])[:MAX_ALIASES]),  # 10
             a.get("birth_place") or "",                 # 11
             a.get("country") or "",                     # 12
-            src,                                        # 13 来源 jp/eu
+            (a.get("src") or "jp") if src_field else src,  # 13 来源 jp/eu
             int(a.get("popularity_rank") or 0),         # 14 人气排名，0=无
         ])
         bio = a.get("bio") or ""
@@ -227,20 +227,23 @@ def build_rows(rows: list[dict], src: str = "jp"):
 
 
 def main() -> int:
-    src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "actors.json")
+    # --merged：src 已是最终库 actors_all.jsonl，按记录自带 src 区分日系/欧美，不再额外合并
+    merged = "--merged" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--merged"]
+    src = args[0] if args else os.path.join(ROOT, "actors.json")
     if not os.path.exists(src):
         print(f"找不到数据文件：{src}", file=sys.stderr)
         return 1
 
     rows = load_rows(src)
-    data_rows, details = build_rows(rows, src="jp")
+    data_rows, details = build_rows(rows, src="jp", src_field=merged)
 
-    # 欧美库：存在就并进同一份索引，标 src=eu，前端可单独筛选。
+    # 欧美库：非 merged 模式才额外并入（merged 模式的 src 已经是合并库）
     # id 必须全局连续（build_rows 内部按 len(out) 生成），所以先记录当前数量，
     # 欧洲批次的 id 偏移由合并函数统一处理。
     eu_path = os.path.join(ROOT, "actors_eu.jsonl")
     eu_count = 0
-    if os.path.exists(eu_path):
+    if not merged and os.path.exists(eu_path):
         eu_rows = load_rows(eu_path)
         eu_data, eu_details = build_rows(eu_rows, src="eu")
         offset = len(data_rows)

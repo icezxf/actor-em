@@ -43,7 +43,8 @@ jobs:
           node-version: "20"
 
       - name: 从 actors.jsonl 生成站点
-        run: python3 scripts/build_site.py actors.jsonl
+        # 读最终库：src 字段区分日系/欧美，不再额外合并源库
+        run: python3 scripts/build_site.py actors_all.jsonl --merged
 
       # 数据用 AES-256-GCM 加密：GitHub Pages 没有访问控制，
       # 只有拿到密码的人能解密 data/**/*.enc。
