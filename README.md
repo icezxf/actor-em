@@ -1,25 +1,30 @@
 # actor-em
 
-给 Emby 用的演员元数据库。以 **MDCx 的演员档案为主干**，用 JavStash / TPDB / 维基 / dramaface /
-映人录 / 影中人 / jav-idol-db / theactorbase / gfriends 把每个演员补齐到 Emby 的 12 项标准，
-产出一份扁平数据 + 一份 Excel。
+给 Emby 用的演员元数据库：日系（MDCx + JavStash）与欧美（StashDB）两套数据各自抓取，
+再合并成一份 **最终数据库 `actors_all.jsonl` / `actors_all.json`**。演员资料补齐到 Emby 的
+12 项标准（生日/出生地/身高/三围/罩杯/出道年/标签/简介/头像/主页/来源 ID）。
+不依赖媒体服务器，也不需要数据库。
 
-任何程序读 `actors.json` 就能拿到全部演员信息，不依赖媒体服务器，也不需要数据库。
+> **最终数据库：`actors_all.jsonl`（真源，约 8 万条）/ `actors_all.json`（消费方用，只含 ok/partial）。**
+> 日系 `actors.jsonl` 与欧美 `actors_eu.jsonl` 是两套源库；`actors_all.*` 是每日合并出来的总库。
+> 想接 Emby / 下游程序，读 `actors_all.json` 即可。
 
 ```
-工作流 1（手动 / 数据源有更新时）
+基础数据（每周一）
   amane 映射表 XML ─┐
   MDCx actor-mapping┴─> actor_dict.csv（68k 别名 / 21k 演员）
-  MDCx profile + mapping ─> mdcx_profiles.csv（2 万行档案宽表，根目录可直接查）
+  MDCx profile ──────> mdcx_profiles.csv（2 万行宽表）
 
-工作流 2（每天 04:00 UTC）
-  actor_dict.csv ──> 演员清单（全量）
-  MDCx profile ────> 三围/出生地/罩杯/身高/标签 ──┐
-  JavStash ────────> 生日（唯一权威）+ 主页 ID     │
-  TPDB ────────────> 三围兜底（英寸原文）          ├─> actors.jsonl（真源）
-  维基 / dramaface ───> 中文简介                  │
-  映人录 / 影中人 / jav-idol-db ─> 中文简介+空位字段 ┤      └─> actors.json + manifest + xlsx
-  gfriends ────────> 头像（+ jsDelivr 国内镜像）   ┘
+每日全链路（pipeline.yml，02:00 UTC 起，按依赖顺序串行）
+  base-db（周一）→ 日系 actor-sync → 欧美 actor-sync-stashdb
+    → 人气排名（周一）→ 候选头像（周一）→ merge-actors → pages
+
+  日系：actor_dict.csv → MDCx + JavStash（生日权威）+ TPDB + 维基/中文站 + gfriends + 英文维基
+        → actors.jsonl（19,113 条）
+  欧美：StashDB 全量 UUID 清单 → StashDB（主力）+ TPDB + JavStash 兜底 + 英文维基
+        → actors_eu.jsonl（61,014 条）
+  合并：两者按 key 并集、冲突以日系为准 → actors_all.jsonl（约 80,112 条）★最终库
+  静态站：两套数据合并展示，数据 AES-GCM 加密，密码解锁（icezxf.github.io/actor-em）
 ```
 
 字段从哪个源来、优先级怎么排、怎么落成 Emby 的 `person.nfo`，见
@@ -29,12 +34,23 @@
 
 | 工作流 | 职责 | 触发 | 产物 |
 |---|---|---|---|
-| `base-db.yml` | 合并 amane 映射表 + MDCx `actor-mapping` 成中文字典；并把 MDCx 两个库导成档案宽表 | 手动（可勾 `force` 忽略缓存） | `actor_dict.csv`、`mdcx_profiles.csv`、`data/base_sources.json` |
-| `actor-sync.yml` | 导出 MDCx 档案 → 多源刮削 → 落库 → 派生 JSON/Excel | 每天 04:00 UTC + 手动（`limit`/`concurrency`/`dry_run`/`refresh`/`refresh_all`/`fill_missing`/`fill_fields`/`fill_order`/`fill_min_age`/`backfill`） | 入库 `actors.jsonl`、`actors.json`、`actors.manifest.json`；Excel 走 artifact |
-| `pages.yml` | 把 `actors.jsonl` 派生成静态站并发 GitHub Pages | 模板/脚本改动、`actor-sync` 跑完、手动 | Pages（`site/` 不入库） |
+| `pipeline.yml` | **总调度**：按依赖顺序串行触发下面所有步骤 | 每天 02:00 UTC + 手动 | — |
+| `base-db.yml` | amane + MDCx 映射表 → 中文字典；MDCx 两库 → 宽表 | 仅 pipeline（周一）+ 手动 | `actor_dict.csv`、`mdcx_profiles.csv`、`data/base_sources.json` |
+| `actor-sync.yml` | 日系多源刮削 → 落库 → 派生 | pipeline（每天）+ 手动（含 `--refresh` 单演员） | `actors.jsonl`、`actors.json`、`actors.manifest.json` |
+| `actor-add.yml` | **单独新增/刷新一个日系演员**（只填名字） | 手动 | 同上（更新日系库） |
+| `actor-sync-stashdb.yml` | StashDB 全量清单 → 欧美多源刮削 → 落库 | pipeline（每天）+ 手动 | `actors_eu.jsonl`、`actors_eu.json`、`actors_eu.manifest.json` |
+| `update-popularity.yml` | JavStash/StashDB 人气排名 → 写进两库 | pipeline（周一）+ 手动 | `data/popularity_*.json`、`popularity_rank` 字段 |
+| `build-avatar-index.yml` | 两站候选头像 → 分片索引 | pipeline（周一）+ 手动 | `data/avatars_stash/`、`data/avatars_jav/` |
+| `merge-actors.yml` | 日系 + 欧美合并（冲突以日系为准） | pipeline（每天）+ 手动 | **`actors_all.jsonl` / `.json` / `.manifest.json`（最终库）** |
+| `avatar-pick.yml` | 静态站「换头像」→ 写回数据库 → 重建 | Worker 派发（`repository_dispatch`）+ issue | 更新 `avatar_choices.json` + 两库 |
+| `pages.yml` | 合并两套数据 → 静态站 → AES-GCM 加密 → Pages | pipeline 末尾 + 各数据更新 + 手动 | Pages（`site/` 不入库，数据全部 `.enc`） |
 
 `base-db` 是**前置条件**：它没跑过，`actor-sync` 会在「Check dictionary」那步直接失败。
 
+单独加演员：
+```bash
+gh workflow run actor-add.yml --repo icezxf/actor-em -f name="小凑四叶"
+```
 
 增量都靠指纹，不变就不提交：
 
@@ -42,34 +58,42 @@
 - MDCx：比对 Release asset 的 `digest`（sha256）
 - 两源都没变 → `exit 0`，不产生空提交
 
-> alist / nfo 扫描链路（`build-actor-list.yml`、`--scan-nfo`、`ALIST_*`）已**整体移除**，
-> 清单现在直接来自 `actor_dict.csv` 的全量演员，头像用数据源直链、不经 alist 转存。
+> alist / nfo 扫描链路（`build-actor-list.yml`、`--scan-nfo`、`ALIST_*`）已**整体移除**；
+> 日系清单来自 `actor_dict.csv`，欧美清单来自 `actors_stashdb.txt`（StashDB 分页 UUID），
+> 头像用数据源直链、不经 alist 转存。
 
 ## 产物
 
 | 文件 | 说明 | 谁写 |
 |---|---|---|
-| `actor_dict.csv` | 中文字典，4 列：`别名,日文名,中文名,来源` | `base-db.yml` |
-| `mdcx_profiles.csv` | MDCx 两个 sqlite 导出的宽表（约 4MB / 2 万行）：`name,name_cn,aliases,birthplace,country,height,cup,career_start,tags,bio,romaji,birthday,bust,waist,hip`，aliases/tags 用 `|` 分隔。在仓库根目录，可直接点开查 | `base-db.yml` |
-| `data/base_sources.json` | 增量状态：amane 的 etag+sha256、MDCx 的 tag+sha256 | `base-db.yml` |
-| `actors.jsonl` | **唯一真源**，一行一个演员，追加友好、diff 干净（含 skipped / no_source，留档不重抓） | `actor-sync.yml` |
-| `actors.json` | 由 jsonl 派生的整体对象 `{schema_version, generated_at, count, actors[]}`，**只含 `ok` / `partial`**，给消费方用 | `actor-sync.yml` |
-| `actors.manifest.json` | 健康度快照：各状态数量、各源命中率、上轮耗时 | `actor-sync.yml` |
-| `actors.xlsx` | 只读表格（带筛选、冻结首行，改它不回流）。**不在仓库里**，是 `actor-sync` 运行结束挂出的 artifact：Actions → 该次运行 → 页面底部 Artifacts → `actors-xlsx`（保留 90 天） | `actor-sync.yml` |
+| **`actors_all.jsonl`** | **★最终数据库（真源）**：日系 + 欧美并集，按 key 去重；一行一个演员 | `merge-actors.yml` |
+| **`actors_all.json`** | **★最终数据库（消费方用）**：`{schema_version, generated_at, count, actors[]}`，只含 `ok`/`partial` | `merge-actors.yml` |
+| `actors_all.manifest.json` | 最终库健康度：状态分布、来源构成 | `merge-actors.yml` |
+| `actors.jsonl` / `actors.json` | 日系源库（19,113 条），Emby 中文名优先 | `actor-sync.yml` |
+| `actors_eu.jsonl` / `actors_eu.json` | 欧美源库（61,014 条），StashDB 为主 | `actor-sync-stashdb.yml` |
+| `actors.manifest.json` / `actors_eu.manifest.json` | 各源库健康度快照 | 各自 sync |
+| `actors.xlsx` | 日系只读表格，走 artifact（90 天），不入仓库 | `actor-sync.yml` |
+| `actor_dict.csv` | 中文字典：`别名,日文名,中文名,来源`（68k 别名 / 21k 演员） | `base-db.yml` |
+| `mdcx_profiles.csv` | MDCx 宽表（约 4MB / 2 万行），根目录可直接查 | `base-db.yml` |
+| `data/base_sources.json` | 增量状态：amane ETag、MDCx digest | `base-db.yml` |
+| `data/popularity_stash.json` / `data/popularity_jav.json` | 人气排名文件（uuid → rank），权威；同时投影成库里的 `popularity_rank` 字段 | `update-popularity.yml` |
+| `data/avatars_stash/` / `data/avatars_jav/` | 候选头像分片索引（各 128 片，按 id 哈希），页面「换头像」按片加载 | `build-avatar-index.yml` |
+| `data/avatar_choices.json` | 人工选图结果（key → 图片 URL），**网页选图写回**，优先级高于自动抓图 | `avatar-pick.yml` |
 | `data/actor_dict.local.csv` | 手工补充字典，覆盖主字典同名条目 | 你 |
-| `data/avatar_choices.json` | 人工选图结果（key → 选中的图片 URL），优先于自动抓取 | bot |
-| `data/avatar_review.json` | 选图交互状态（发过的消息 id、getUpdates 游标） | bot |
+
+> 静态站数据全部 AES-256-GCM 加密，仓库与 CDN 上只有 `site/data/**/*.enc` 密文；
+> 密码见 GitHub Secret `SITE_PASSWORD`，Cloudflare Worker `SITE_PASSWORD` 须与之相同（验签用）。
 
 单条记录的完整示例见 [`actors.example.json`](actors.example.json)。
 
 ### 数据质量体检
 
-`scripts/check_quality.py` 只读地过一遍 `actors.jsonl`，输出覆盖率表和异常清单：
+`scripts/check_quality.py` 只读地过一遍最终库 `actors_all.jsonl`（也可传任意库），输出覆盖率表和异常清单：
 生日/出道年是否合法、三围单位与数值是否自洽、罩杯与标签是否一致、出生地有没有带国家、
 简介是否重复或掺日文、同一站点 ID 有没有指向两个人、头像有没有多人同图。
 
 ```bash
-python3 scripts/check_quality.py                       # 默认读仓库根目录的 actors.jsonl
+python3 scripts/check_quality.py actors_all.jsonl         # 体检最终库
 python3 scripts/check_quality.py actors.jsonl --json out.json
 python3 scripts/check_quality.py actors.jsonl --baseline 上次的.json   # 顺带对比覆盖率变化
 ```
@@ -178,7 +202,7 @@ MDCX_CSV=/tmp/mdcx_profiles.csv GFRIENDS=1 THEACTORBASE=1 ACTORS_CONCURRENCY=10 
 |---|---|---|
 | `ACTOR_DICT` | `actor_dict.csv` | 中文字典 |
 | `ACTOR_DICT_LOCAL` | `data/actor_dict.local.csv` | 手工补充字典 |
-| `ACTORS_FILE` | `actors.jsonl` | 真源文件；写成 `.json` 时内容仍是 JSONL |
+| `ACTORS_FILE` | `actors.jsonl` | 日系源库路径（最终库见 `actors_all.jsonl`）；写成 `.json` 时内容仍是 JSONL |
 | `ACTORS_MANIFEST` | `actors.manifest.json` | 健康度快照 |
 | `ACTORS_XLSX` | `actors.xlsx` | 导出表格 |
 | `ACTORS_TXT` | `actors.txt` | 手工追加清单（可空、可不存在） |
