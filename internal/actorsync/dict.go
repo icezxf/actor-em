@@ -145,11 +145,28 @@ func LoadDict(path string) (*Dict, error) {
 		parent[x] = r
 		return r
 	}
+	// 合并时限制组的规模：字典是 amane/MDCx 的映射表，本身就存在链式结构
+	// （A 是 B 的别名、B 是 C 的别名…），无脑并查集会把几十个不相干的人
+	// 串成一"人"，别名数直接爆到上百。超过上限就不合，宁可少认几个别名。
+	const maxGroup = 12
+	size := map[string]int{}
 	union := func(a, b string) {
 		ra, rb := find(a), find(b)
-		if ra != rb {
-			parent[rb] = ra
+		if ra == rb {
+			return
 		}
+		sa, sb := size[ra], size[rb]
+		if sa == 0 {
+			sa = 1
+		}
+		if sb == 0 {
+			sb = 1
+		}
+		if sa+sb > maxGroup {
+			return
+		}
+		parent[rb] = ra
+		size[ra] = sa + sb
 	}
 	jpSet := map[string]bool{}
 	for _, row := range rows {

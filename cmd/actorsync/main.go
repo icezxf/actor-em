@@ -506,6 +506,15 @@ func runFixAliases(cfg *Config, logger *log.Logger) error {
 		}
 		al := dict.AllAliases(base)
 		if len(al) == 0 {
+			// 原名常带消歧后缀：倉持茜(2015)、小島みなみ（元xxx）。
+			// 去掉括号再查一次，否则这些记录会跳过清理、留着旧的串人别名。
+			if i := strings.IndexAny(base, "(（"); i > 0 {
+				if al2 := dict.AllAliases(strings.TrimSpace(base[:i])); len(al2) > 0 {
+					al = al2
+				}
+			}
+		}
+		if len(al) == 0 {
 			skipped++
 			continue
 		}
@@ -529,6 +538,28 @@ func runFixAliases(cfg *Config, logger *log.Logger) error {
 		}
 		if len(clean) != len(a.Aliases) {
 			a.Aliases = clean
+			fixed++
+		}
+	}
+	// 再走一遍「别名其实是别人名字」的兜底：字典的并查集会把共享别名的
+	// 多位演员归成一人（MDCx 映射本身就是链式的），光靠字典重算清不干净。
+	taken := make(map[string]bool, len(db.Actors)*2)
+	for _, a := range db.Actors {
+		if n := strings.TrimSpace(a.Name); n != "" {
+			taken[actorsync.NormalizeName(n)] = true
+		}
+		if a.NameOriginal != nil {
+			if n := strings.TrimSpace(*a.NameOriginal); n != "" {
+				taken[actorsync.NormalizeName(n)] = true
+			}
+		}
+	}
+	for _, a := range db.Actors {
+		self := map[string]bool{actorsync.NormalizeName(a.Name): true}
+		if a.NameOriginal != nil {
+			self[actorsync.NormalizeName(*a.NameOriginal)] = true
+		}
+		if actorsync.SanitizeAliases(a, taken, self) {
 			fixed++
 		}
 	}
