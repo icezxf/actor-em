@@ -24,6 +24,24 @@ type Dict struct {
 	aliasesByJP  map[string][]string // 日文名（规范化）→ 该人的全部别名（含所有中文名）
 }
 
+// dictKey 是字典内部的键：NormalizeName 之后再统一繁简字形。
+//
+// 只用在这里，不改 NormalizeName 本身——那样会波及 BuildKey（名字哈希主键）
+// 和日文源匹配，风险太大。字典是自建索引，内部用哪种字形都自洽。
+func dictKey(s string) string {
+	s = NormalizeName(s)
+	var b strings.Builder
+	b.Grow(len(s))
+	for _, r := range s {
+		if s2, ok := tradToSimp[r]; ok {
+			b.WriteRune(s2)
+		} else {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
+}
+
 func NewDict() *Dict {
 	return &Dict{
 		m:           map[string]string{},
@@ -51,6 +69,19 @@ func LoadDict(path string) (*Dict, error) {
 	r.FieldsPerRecord = -1
 	r.TrimLeadingSpace = true
 	first := true
+
+	// 两遍扫描：先算出「这个别名到底属于几个人」。
+	// 字典来自 amane + MDCx 两个源，同一条目经常冲突，例如：
+	//   鎌田里香 → 桃乃木香奈（mdcx）
+	//   鎌田里香 → 菊池まや  （mdcx）
+	//   Momo-chan → 四乃宮もも / Momo-Chan → 桃乃木香奈
+	// 若照单全收，这些共享别名会把不同演员串成一张连通图，
+	// 一个人能拿到几十上百个别人的别名（线上曾有 241 个的）。
+	// 所以：只有「唯一归属」的别名才进 aliasesByJP。
+	type dictRow struct{ alias, jp, zh string }
+	var rows []dictRow
+	aliasOwners := map[string]map[string]bool{} // 别名(规范化) → 日文名集合
+
 	for {
 		rec, err := r.Read()
 		if err == io.EOF {
@@ -77,25 +108,96 @@ func LoadDict(path string) (*Dict, error) {
 		if alias == "" || jp == "" {
 			continue
 		}
-		jpKey := NormalizeName(jp)
-		d.m[NormalizeName(alias)] = jp
-		if zh != "" {
-			if _, ok := d.zh[jpKey]; !ok {
-				d.zh[jpKey] = zh
+		rows = append(rows, dictRow{alias: alias, jp: jp, zh: zh})
+		jpKey := dictKey(jp)
+		for _, k := range []string{dictKey(alias)} {
+			if k == "" {
+				continue
 			}
-			// 中文名也要能反查回日文名（它可能只出现在中文名列，不在别名列）。
-			// 不覆盖第一列已有的 alias 映射，避免同名冲突时改掉真实别名指向。
-			zhKey := NormalizeName(zh)
+			if aliasOwners[k] == nil {
+				aliasOwners[k] = map[string]bool{}
+			}
+			aliasOwners[k][jpKey] = true
+		}
+		if zh != "" {
+			zhKey := dictKey(zh)
+			if aliasOwners[zhKey] == nil {
+				aliasOwners[zhKey] = map[string]bool{}
+			}
+			aliasOwners[zhKey][jpKey] = true
+		}
+	}
+
+	// 先把「同一个人」的多种日文名写法并起来：
+	//   36959 桃乃木かな  → jp=桃乃木かな
+	//   36960 桃乃木香奈  → jp=桃乃木かな
+	//   36961 Kana Momonogi → jp=桃乃木香奈
+	// 桃乃木かな 和 桃乃木香奈 归一化后不相等，不并起来就会算成两个人，
+	// 别名归属统计跟着失真。规则：某行的别名恰好是另一行的日文名 → 同一人。
+	parent := map[string]string{}
+	var find func(string) string
+	find = func(x string) string {
+		p, ok := parent[x]
+		if !ok || p == x {
+			return x
+		}
+		r := find(p)
+		parent[x] = r
+		return r
+	}
+	union := func(a, b string) {
+		ra, rb := find(a), find(b)
+		if ra != rb {
+			parent[rb] = ra
+		}
+	}
+	jpSet := map[string]bool{}
+	for _, row := range rows {
+		jpKey := dictKey(row.jp)
+		aliasKey := dictKey(row.alias)
+		if parent[jpKey] == "" {
+			parent[jpKey] = jpKey
+		}
+		if jpSet[aliasKey] {
+			union(jpKey, aliasKey) // 别名也是某人的日文名 → 同一人
+		}
+		jpSet[jpKey] = true
+	}
+	// 按等价类重算归属
+	owners := map[string]map[string]bool{}
+	for _, row := range rows {
+		root := find(dictKey(row.jp))
+		for _, k := range []string{dictKey(row.alias), dictKey(row.zh)} {
+			if k == "" {
+				continue
+			}
+			if owners[k] == nil {
+				owners[k] = map[string]bool{}
+			}
+			owners[k][root] = true
+		}
+	}
+
+	// 第二遍：写入映射；别名只在「唯一归属」时才当作某人的别名。
+	for _, row := range rows {
+		jpKey := find(dictKey(row.jp)) // 同一人的多种写法落到同一个桶
+		d.m[dictKey(row.alias)] = row.jp
+		if row.zh != "" {
+			if _, ok := d.zh[jpKey]; !ok {
+				d.zh[jpKey] = row.zh
+			}
+			zhKey := dictKey(row.zh)
 			if _, ok := d.m[zhKey]; !ok {
-				d.m[zhKey] = jp
+				d.m[zhKey] = row.jp
 			}
 		}
-		// 同一个日文名在字典里可能有多行（不同来源给出不同中文名/别名），
-		// 全部收集为别名。zh 只留一个当主名，其余中文名必须进 aliases，
-		// 否则 Emby 里用「桥本有菜」这类旧名/异名就匹配不到「新有菜」。
-		d.aliasesByJP[jpKey] = appendUnique(d.aliasesByJP[jpKey], alias)
-		if zh != "" {
-			d.aliasesByJP[jpKey] = appendUnique(d.aliasesByJP[jpKey], zh)
+		// 同一个日文名可能有多行（不同来源给出不同中文名/别名），都算别名。
+		// 但一个别名若同时指向多个日文名，就不能算任何一个人的——分不清。
+		if len(owners[dictKey(row.alias)]) == 1 {
+			d.aliasesByJP[jpKey] = appendUnique(d.aliasesByJP[jpKey], row.alias)
+		}
+		if row.zh != "" && len(owners[dictKey(row.zh)]) == 1 {
+			d.aliasesByJP[jpKey] = appendUnique(d.aliasesByJP[jpKey], row.zh)
 		}
 	}
 	return d, nil
@@ -106,9 +208,9 @@ func appendUnique(list []string, s string) []string {
 	if s == "" {
 		return list
 	}
-	n := NormalizeName(s)
+	n := dictKey(s)
 	for _, v := range list {
-		if NormalizeName(v) == n {
+		if dictKey(v) == n {
 			return list
 		}
 	}
@@ -128,7 +230,7 @@ func (d *Dict) Lookup(name string) string {
 	if d == nil {
 		return ""
 	}
-	return d.m[NormalizeName(name)]
+	return d.m[dictKey(name)]
 }
 
 // ChineseName 按日文名反查中文名，查不到返回空串。
@@ -136,7 +238,7 @@ func (d *Dict) ChineseName(jp string) string {
 	if d == nil {
 		return ""
 	}
-	return d.zh[NormalizeName(jp)]
+	return d.zh[dictKey(jp)]
 }
 
 // AllAliases 返回字典里某个日文名对应的全部别名（含所有中文名）。
@@ -146,11 +248,11 @@ func (d *Dict) AllAliases(name string) []string {
 	if d == nil {
 		return nil
 	}
-	jp := d.m[NormalizeName(name)]
+	jp := d.m[dictKey(name)]
 	if jp == "" {
 		jp = name
 	}
-	src := d.aliasesByJP[NormalizeName(jp)]
+	src := d.aliasesByJP[dictKey(jp)]
 	out := make([]string, len(src))
 	copy(out, src)
 	return out

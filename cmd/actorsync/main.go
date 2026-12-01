@@ -30,6 +30,7 @@ func main() {
 		stashList     string
 		refreshStored bool
 		applyChoices  bool
+		fixAliases    bool
 	)
 
 	flag.IntVar(&cfg.Limit, "limit", cfg.Limit, "本轮最多处理多少个演员（0 = 不限）")
@@ -50,6 +51,7 @@ func main() {
 	// 老名字保留，脚本里还在用
 	flag.BoolVar(&backfill, "backfill-birthday", false, "同 --backfill（旧名）")
 	flag.StringVar(&stashList, "stash-list", "", "StashDB 欧美模式：UUID 清单文件（一行一个 UUID）；只用这份清单，不掺日系字典。配合 --data 写独立库")
+	flag.BoolVar(&fixAliases, "fix-aliases", false, "用 actor_dict.csv 重算每条记录的 aliases（纯离线），清掉字典串人带来的他人名字")
 	flag.BoolVar(&applyChoices, "apply-choices", false, "把 data/avatar_choices.json 里人工选好的头像直接写进数据库（不联网、秒级），配合 --data 指定要改的库")
 	flag.BoolVar(&refreshStored, "refresh-stored", false, "配合 --stash-list+--data：只重抓库里已存的记录（用它们的 StashDB UUID 作清单），不碰清单里还没入库的新人。适合小批量让新字段/简介对存量生效")
 	flag.Parse()
@@ -85,6 +87,14 @@ func main() {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Hour)
 	defer cancel()
+
+	// 用字典重算别名：纯离线，专治别名串人
+	if fixAliases {
+		if err := runFixAliases(cfg, logger); err != nil {
+			logger.Fatalf("重算别名失败: %v", err)
+		}
+		return
+	}
 
 	// 人工选图立即生效：把 choices 里的头像写进数据库，不联网
 	if applyChoices {
@@ -380,6 +390,33 @@ func main() {
 	if cupFixed > 0 {
 		logger.Printf("罩杯进标签：%d 条（如「E罩杯」）", cupFixed)
 	}
+	// 别名串人：字典里同一个别名被记到两个演员名下，经「共享别名=同一人」传播后，
+	// 一个人的 aliases 会混进别人（甚至几十个）的名字。这里剔除「等于库内其他演员名」的别名。
+	taken := make(map[string]bool, len(db.Actors)*2)
+	for _, a := range db.Actors {
+		if n := strings.TrimSpace(a.Name); n != "" {
+			taken[actorsync.NormalizeName(n)] = true
+		}
+		if a.NameOriginal != nil {
+			if n := strings.TrimSpace(*a.NameOriginal); n != "" {
+				taken[actorsync.NormalizeName(n)] = true
+			}
+		}
+	}
+	aliasFixed := 0
+	for _, a := range db.Actors {
+		self := map[string]bool{actorsync.NormalizeName(a.Name): true}
+		if a.NameOriginal != nil {
+			self[actorsync.NormalizeName(*a.NameOriginal)] = true
+		}
+		if actorsync.SanitizeAliases(a, taken, self) {
+			aliasFixed++
+		}
+	}
+	if aliasFixed > 0 {
+		logger.Printf("清理串人别名：%d 条（别名其实是别的演员）", aliasFixed)
+	}
+
 	// 同一段简介挂在多人身上 = 匹配串号（dramaface 短 slug 撞名），
 	// 先清空，等下一轮按修好的匹配重抓，别把别人简介推给 Emby。
 	if n := actorsync.PurgeSharedBios(db.Actors); n > 0 {
@@ -441,6 +478,77 @@ func safeFetch(e *actorsync.Engine, ctx context.Context, name string) (res *acto
 //   - 旧记录有生日但没标来源的，补标 javstash（那时候只有这一个来源）
 //   - 只给 ok/partial 的空生日补 MDCx 值，并标 mdcx
 //
+// runFixAliases 用中文字典重算每条记录的 aliases（不联网）。
+//
+// 字典里同一个别名常被记到两位演员名下，旧版照单全收并跨人传播，
+// 导致一条记录能带上几十上百个别人的名字。字典侧已加了冲突检测与繁简归一，
+// 这个命令负责把存量记录按新规则重算一遍：
+//   - 以 name_original 为准查字典，取该人「唯一归属」的别名集
+//   - 丢掉不在该集合里的旧别名（那多半是串来的）
+// 字典查不到的记录（欧美为主）原样保留。
+func runFixAliases(cfg *Config, logger *log.Logger) error {
+	dict, err := actorsync.LoadDict(cfg.DictFile)
+	if err != nil {
+		return fmt.Errorf("读取字典失败: %w", err)
+	}
+	db, err := actorsync.LoadDb(cfg.DataFile)
+	if err != nil {
+		return fmt.Errorf("读取本地库失败: %w", err)
+	}
+	fixed, skipped := 0, 0
+	for _, a := range db.Actors {
+		base := ""
+		if a.NameOriginal != nil {
+			base = strings.TrimSpace(*a.NameOriginal)
+		}
+		if base == "" {
+			base = strings.TrimSpace(a.Name)
+		}
+		al := dict.AllAliases(base)
+		if len(al) == 0 {
+			skipped++
+			continue
+		}
+		// 字典给的集合就是这个人该有的别名；自己的名字不算别名。
+		self := map[string]bool{
+			actorsync.NormalizeName(a.Name):  true,
+			actorsync.NormalizeName(base):    true,
+		}
+		if a.NameOriginal != nil {
+			self[actorsync.NormalizeName(*a.NameOriginal)] = true
+		}
+		clean := make([]string, 0, len(al))
+		seen := map[string]bool{}
+		for _, v := range al {
+			k := actorsync.NormalizeName(v)
+			if k == "" || self[k] || seen[k] {
+				continue
+			}
+			seen[k] = true
+			clean = append(clean, v)
+		}
+		if len(clean) != len(a.Aliases) {
+			a.Aliases = clean
+			fixed++
+		}
+	}
+	logger.Printf("重算别名：更新 %d 条，字典查不到跳过 %d 条", fixed, skipped)
+	if fixed == 0 || cfg.DryRun {
+		return nil
+	}
+	if err := db.Save(cfg.DataFile); err != nil {
+		return fmt.Errorf("保存 %s 失败: %w", cfg.DataFile, err)
+	}
+	if actorsync.IsJSONLPath(cfg.DataFile) {
+		jsonPath := strings.TrimSuffix(cfg.DataFile, ".jsonl") + ".json"
+		if err := db.ExportJSON(jsonPath); err != nil {
+			logger.Printf("⚠️  派生 %s 失败: %v", jsonPath, err)
+		}
+	}
+	logger.Printf("已写回 %s", cfg.DataFile)
+	return nil
+}
+
 // runApplyChoices 把人工选好的头像（data/avatar_choices.json）直接写进数据库。
 //
 // 为什么需要它：choices 原本只在「该演员被重新抓取」时才应用，所以网页选完图后

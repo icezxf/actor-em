@@ -95,6 +95,46 @@ func ClearUUIDOriginal(a *Actor) bool {
 	return true
 }
 
+// SanitizeAliases 清掉「别名其实是另一位演员的名字」的污染。
+//
+// 字典来自 amane + MDCx，同一个别名经常被记到两个演员名下。旧版照单全收，
+// 再经由「共享别名 → 视为同一人」的传播，别名会像雪崩一样跨人流动——
+// 线上出现过一条记录带 241 个别名、包含好几位不相干演员的名字。
+// 这里做最后一道兜底：只要某个别名正好等于库里另一位演员的 name/name_original，
+// 就认为它不属于当前记录。
+//
+// selfKeys 是当前记录自己的名字（不参与冲突判断）。幂等，返回是否有改动。
+func SanitizeAliases(a *Actor, taken map[string]bool, selfKeys map[string]bool) bool {
+	if a == nil || len(a.Aliases) == 0 {
+		return false
+	}
+	out := make([]string, 0, len(a.Aliases))
+	changed := false
+	seen := map[string]bool{}
+	for _, al := range a.Aliases {
+		k := NormalizeName(al)
+		if k == "" {
+			changed = true
+			continue
+		}
+		// 是别人的名字，且不是自己的名字 → 剔除
+		if taken[k] && !selfKeys[k] {
+			changed = true
+			continue
+		}
+		if seen[k] {
+			changed = true
+			continue
+		}
+		seen[k] = true
+		out = append(out, al)
+	}
+	if changed {
+		a.Aliases = out
+	}
+	return changed
+}
+
 // Exportable 表示这条记录该不该交给下游（actors.json / Emby 刮削）。
 //
 // 只有拿到过数据的记录才算数：
