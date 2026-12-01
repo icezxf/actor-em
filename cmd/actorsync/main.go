@@ -31,6 +31,7 @@ func main() {
 		refreshStored bool
 		applyChoices  bool
 		fixAliases    bool
+		only          string
 	)
 
 	flag.IntVar(&cfg.Limit, "limit", cfg.Limit, "本轮最多处理多少个演员（0 = 不限）")
@@ -51,6 +52,7 @@ func main() {
 	// 老名字保留，脚本里还在用
 	flag.BoolVar(&backfill, "backfill-birthday", false, "同 --backfill（旧名）")
 	flag.StringVar(&stashList, "stash-list", "", "StashDB 欧美模式：UUID 清单文件（一行一个 UUID）；只用这份清单，不掺日系字典。配合 --data 写独立库")
+	flag.StringVar(&only, "only", "", "只处理这些演员（逗号分隔，忽略字典全量清单）；用于单独新增/刷新指定的人")
 	flag.BoolVar(&fixAliases, "fix-aliases", false, "用 actor_dict.csv 重算每条记录的 aliases（纯离线），清掉字典串人带来的他人名字")
 	flag.BoolVar(&applyChoices, "apply-choices", false, "把 data/avatar_choices.json 里人工选好的头像直接写进数据库（不联网、秒级），配合 --data 指定要改的库")
 	flag.BoolVar(&refreshStored, "refresh-stored", false, "配合 --stash-list+--data：只重抓库里已存的记录（用它们的 StashDB UUID 作清单），不碰清单里还没入库的新人。适合小批量让新字段/简介对存量生效")
@@ -151,6 +153,15 @@ func main() {
 			refreshAll = true // 强制对这些名字走 refresh 分支
 			logger.Printf("只重抓库内已存记录：%d 个 UUID", len(names))
 		}
+	} else if strings.TrimSpace(only) != "" {
+		// 只处理指定的人：不走字典全量，避免 limit 把别的新人一起抓了。
+		// 名字不在库里的会当新人抓，在库里的走 refresh。
+		for _, n := range strings.Split(only, ",") {
+			if n = strings.TrimSpace(n); n != "" {
+				names = append(names, n)
+			}
+		}
+		logger.Printf("只处理指定演员：%d 个 %v", len(names), names)
 	} else {
 		names, err = collectNames(fetcher.Dict, cfg.NamesFile, logger)
 		if err != nil {

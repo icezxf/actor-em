@@ -70,7 +70,9 @@ jobs:
           # 和日系批量同步用同一套数据源，字段不会残
           python3 scripts/export_profiles.py -o /tmp/mdcx_profiles.csv
           go build -o /tmp/actorsync ./cmd/actorsync
-          ARGS=(--refresh "$NAME" --limit 20 --no-xlsx)
+          # --only 限定清单范围（否则 limit 会把字典里别的新人一起抓），
+          # --refresh 让已在库里的记录走刷新而不是被跳过
+          ARGS=(--only "$NAME" --refresh "$NAME" --limit 20 --no-xlsx)
           if [ "$DRY" = "true" ]; then ARGS+=(--dry-run); fi
           /tmp/actorsync "${ARGS[@]}"
 
