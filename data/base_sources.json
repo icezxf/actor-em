@@ -4,13 +4,13 @@
     "sha256": "7681b71c7d38c45c1b9c6323a4b709b9d97ec5393c60293bea3b08612cdead04"
   },
   "mdcx_mapping": {
-    "sha256": "182391efa03adff42b96ecf9c87a6039bc4aa1c283619f97b2189a9eba061d5e",
-    "tag": "v0.1.0",
+    "sha256": "3749cfabc1807657e523225d1983a9f1c155bf85090a0c74064251f0dc35100f",
+    "tag": "v0.3.0",
     "updated_at": "2026-11-16T04:15:50Z"
   },
   "mdcx_profile": {
-    "sha256": "66d8dff718a7808d5583627cddcb5a5bee089648db14f9569d27f4d944bf74fc",
-    "tag": "v0.1.0",
+    "sha256": "aeb45eb7c703a6b2f7183e7460b1ab56ed83dce0f01c83fbbdb5cf678f4538f7",
+    "tag": "v0.3.0",
     "updated_at": ""
   }
 }
