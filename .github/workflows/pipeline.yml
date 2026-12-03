@@ -100,8 +100,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           source /tmp/dispatch.sh
+          # 周一 base-db 刚更新过字典，顺带重算一遍别名，
+          # 否则新增的罗马字/别名要等该演员下次被重抓（可能几个月）才生效
+          FIX="false"
+          if [ "$IS_MONDAY" = "1" ]; then FIX="true"; fi
           trigger_and_wait actor-sync.yml \
-            -f limit=2000 -f concurrency=6 -f dry_run=false
+            -f limit=2000 -f concurrency=6 -f dry_run=false \
+            -f fix_aliases="$FIX"
 
       - name: ③ 欧美库
         if: "!github.event.inputs.only || github.event.inputs.only == 'eu'"

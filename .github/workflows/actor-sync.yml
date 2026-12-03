@@ -43,6 +43,10 @@ on:
         description: "只做离线补值：用 MDCx 档案补空生日/三围/标签/身高/罩杯/出道年，并把存量出生地补成「日本·东京都」，不联网、不抓取"
         type: boolean
         default: false
+      fix_aliases:
+        description: "抓完之后用字典重算全库别名（纯离线）。字典每周更新一次，跑这个新别名/罗马字才能对存量生效"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -97,6 +101,15 @@ jobs:
           MDCX_CSV: /tmp/mdcx_profiles.csv
           ACTORS_XLSX: actors.xlsx
         run: /tmp/actorsync --backfill
+
+      - name: Recompute aliases from dictionary
+        if: ${{ github.event.inputs.fix_aliases == 'true' }}
+        env:
+          ACTORS_FILE: actors.jsonl
+        run: |
+          # 字典（actor_dict.csv）每周由 base-db 更新，但抓取只处理新人/重试，
+          # 已入库记录不会自动拿到新增的别名/罗马字。这里离线重算一遍。
+          /tmp/actorsync --fix-aliases --data actors.jsonl
 
       - name: Sync actors
         if: ${{ github.event.inputs.backfill != 'true' }}
