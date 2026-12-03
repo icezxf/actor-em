@@ -127,7 +127,7 @@ def load_ids(db_path: str, pid_field: str) -> list[str]:
     return ids
 
 
-def run_site(name: str, cfg: dict, limit: int, no_fetch: bool = False) -> None:
+def run_site(name: str, cfg: dict, limit: int, no_fetch: bool = False, force: bool = False) -> None:
     api_key = os.getenv(cfg["env"], "").strip()
     if not api_key and not no_fetch:
         print(f"[{name}] 跳过：缺少 {cfg['env']}", file=sys.stderr)
@@ -136,6 +136,9 @@ def run_site(name: str, cfg: dict, limit: int, no_fetch: bool = False) -> None:
     if not os.path.exists(db_path):
         print(f"[{name}] 跳过：找不到 {cfg['db']}", file=sys.stderr)
         return
+
+    if force:
+        cache = {}
 
     ids = load_ids(db_path, cfg["pid"])
     cache_path = os.path.join(ROOT, cfg["cache"])
@@ -160,7 +163,7 @@ def run_site(name: str, cfg: dict, limit: int, no_fetch: bool = False) -> None:
                     pass
             if cache:
                 print(f"[{name}] 从上次分片恢复 {len(cache)} 条缓存", file=sys.stderr)
-    todo = [] if no_fetch else [i for i in ids if i not in cache]
+    todo = ids if force else ([] if no_fetch else [i for i in ids if i not in cache])
     if limit:
         todo = todo[:limit]
     print(f"[{name}] 库内 {len(ids)} 个 ID，缓存 {len(cache)}，本轮拉 {len(todo)}", file=sys.stderr)
@@ -223,10 +226,11 @@ def main():
     ap.add_argument("--only", choices=["stash", "jav", "both"], default="both")
     ap.add_argument("--limit", type=int, default=0, help="每站最多新拉多少个（调试）")
     ap.add_argument("--no-fetch", action="store_true", help="只用缓存生成分片，不调 API（构建用，秒级）")
+    ap.add_argument("--force", action="store_true", help="忽略缓存，全部重新拉取（改了 MAX_IMAGES 等策略后必须用）")
     args = ap.parse_args()
     sites = SITES if args.only == "both" else {args.only: SITES[args.only]}
     for name, cfg in sites.items():
-        run_site(name, cfg, args.limit, args.no_fetch)
+        run_site(name, cfg, args.limit, args.no_fetch, args.force)
 
 
 if __name__ == "__main__":
