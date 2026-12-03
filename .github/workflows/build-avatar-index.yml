@@ -18,6 +18,10 @@ on:
       limit:
         description: "每站最多新拉多少个（0=不限，调试用）"
         default: "0"
+      force:
+        description: "忽略缓存全部重拉（改了 MAX_IMAGES 等策略后必须为 true）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,8 +49,9 @@ jobs:
           JAVSTASH_API_KEY: ${{ secrets.JAVSTASH_API_KEY }}
           ONLY: ${{ github.event.inputs.only || 'both' }}
           LIMIT: ${{ github.event.inputs.limit || '0' }}
+          FORCE: ${{ github.event.inputs.force == 'true' && '--force' || '' }}
         run: |
-          python3 scripts/build_avatar_index.py --only "$ONLY" --limit "$LIMIT"
+          python3 scripts/build_avatar_index.py --only "$ONLY" --limit "$LIMIT" $FORCE
 
       - name: ② 统计
         run: |
