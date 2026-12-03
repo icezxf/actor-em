@@ -32,7 +32,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARDS = 128
-MAX_IMAGES = 6           # 每人最多存多少张，控制体积（6 张已够选）
+MAX_IMAGES = 0           # 0 = 不截断，存源站给的全部图片
 WORKERS = 8
 BATCH = 50               # 一次 GraphQL 查多少个演员（实测 100 也可以，50 更稳）
 UA = "actor-em/1.0 (https://github.com/icezxf/actor-em)"
@@ -179,7 +179,7 @@ def run_site(name: str, cfg: dict, limit: int, no_fetch: bool = False) -> None:
                     got = None
                 if got is not None:
                     for pid, imgs in got.items():
-                        cache[pid] = imgs[:MAX_IMAGES]
+                        cache[pid] = imgs if not MAX_IMAGES else imgs[:MAX_IMAGES]
                 done += len(batch)
                 if done % 1000 < BATCH:
                     print(f"[{name}] {done}/{len(todo)}", file=sys.stderr)
