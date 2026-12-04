@@ -11,9 +11,9 @@ on:
       - "site_src/**"
       - "scripts/build_site.py"
       - ".github/workflows/pages.yml"
-      - "actors.jsonl"          # 日系库更新后重建（之前漏了，只有 actor-sync 的 workflow_run 兜底）
-      - "actors_eu.jsonl"       # 欧美库更新后重建页面
-      - "data/popularity_*.json"  # 人气排名更新后重建
+      # 数据文件不在这里监听：数据更新一律由下面的 workflow_run 触发。
+      # 两边都配会让同一次 actor-sync 提交触发两次重建（push 一次 + workflow_run 一次），
+      # 30 天实测 pages 跑了 50 次。手动提交数据时用 workflow_dispatch。
   workflow_run:
     workflows: [actor-sync, actor-sync-stashdb, update-popularity, build-avatar-index, merge-actors]
     types: [completed]
