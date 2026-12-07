@@ -1,72 +1,72 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-06T10:04:35Z",
-  "count": 19194,
+  "generated_at": "2026-12-07T11:21:30Z",
+  "count": 19192,
   "by_status": {
     "failed": 1,
     "no_source": 2306,
-    "ok": 11016,
-    "partial": 5675,
+    "ok": 11024,
+    "partial": 5665,
     "skipped": 196
   },
   "last_run": {
-    "started_at": "2026-12-06T09:55:06Z",
-    "duration_sec": 569,
-    "picked": 951,
-    "added": 6,
-    "updated": 945,
+    "started_at": "2026-12-07T11:00:10Z",
+    "duration_sec": 1280,
+    "picked": 1747,
+    "added": 12,
+    "updated": 1735,
     "failed": 0,
     "source": "txt",
     "source_count": 21263
   },
   "sources": {
     "castwiki": {
-      "miss": 949,
-      "ok": 2
+      "miss": 1728,
+      "ok": 19
     },
     "cinewho": {
-      "miss": 755,
-      "ok": 196
+      "miss": 1101,
+      "ok": 646
     },
     "dramaface": {
-      "miss": 931,
-      "ok": 18
+      "miss": 1652,
+      "ok": 93
     },
     "gfriends": {
-      "miss": 468,
-      "ok": 483
+      "miss": 723,
+      "ok": 1024
     },
     "idoldb": {
-      "miss": 951,
+      "miss": 1747,
       "ok": 0
     },
     "javstash": {
-      "miss": 12,
-      "ok": 939
+      "miss": 41,
+      "ok": 1706
     },
     "mdcx": {
-      "miss": 516,
-      "ok": 435
+      "miss": 736,
+      "ok": 1011
     },
     "stashdb": {
-      "miss": 1,
-      "ok": 146
+      "miss": 17,
+      "ok": 580
     },
     "theactorbase": {
-      "miss": 929,
-      "ok": 20
+      "miss": 1646,
+      "ok": 99
     },
     "tpdb": {
-      "miss": 870,
-      "ok": 81
+      "miss": 1422,
+      "ok": 325
     },
     "wiki": {
-      "miss": 943,
-      "ok": 8
+      "miss": 1705,
+      "ok": 42
     },
     "yinrenlu": {
-      "miss": 814,
-      "ok": 137
+      "miss": 1375,
+      "ok": 372
     }
   }
 }
