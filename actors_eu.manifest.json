@@ -1,33 +1,33 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-10T16:40:38Z",
-  "count": 62559,
+  "generated_at": "2026-12-11T17:58:49Z",
+  "count": 62652,
   "by_status": {
-    "ok": 29401,
-    "partial": 33158
+    "ok": 29407,
+    "partial": 33245
   },
   "last_run": {
-    "started_at": "2026-12-10T16:39:00Z",
-    "duration_sec": 98,
+    "started_at": "2026-12-11T17:57:09Z",
+    "duration_sec": 100,
     "picked": 500,
     "added": 500,
     "updated": 0,
     "failed": 0,
     "source": "txt",
-    "source_count": 64085
+    "source_count": 64179
   },
   "sources": {
     "javstash": {
       "miss": 0,
-      "ok": 379
+      "ok": 367
     },
     "stashdb": {
       "miss": 0,
       "ok": 500
     },
     "tpdb": {
-      "miss": 442,
-      "ok": 58
+      "miss": 444,
+      "ok": 56
     },
     "wiki": {
       "miss": 500,
