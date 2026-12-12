@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-11T17:58:49Z",
+  "generated_at": "2026-12-12T14:56:22Z",
   "count": 62590,
   "actors": [
     {
@@ -1964238,9 +1964238,9 @@
       ],
       "bio": null,
       "bio_lang": null,
-      "avatar": "https://stashdb.org/images/f268bded-b53a-4f8c-b738-d069c7bf2882",
+      "avatar": "https://stashdb.org/images/5afe14f1-c68a-461e-a64e-fb59a7574106",
       "avatar_cn": null,
-      "avatar_source_site": "stashdb",
+      "avatar_source_site": "manual",
       "homepage_url": "https://stashdb.org/performers/b56993f4-e23c-46f2-bea8-b385279c3501",
       "provider_ids": {
         "StashDB": "b56993f4-e23c-46f2-bea8-b385279c3501"
