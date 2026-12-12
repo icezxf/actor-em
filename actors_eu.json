@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-12T14:56:22Z",
-  "count": 62590,
+  "generated_at": "2026-12-12T16:49:25Z",
+  "count": 62596,
   "actors": [
     {
       "key": "javstash:2b231b15-e112-453a-b0e9-9b357ac1eeee",
@@ -205844,21 +205844,22 @@
         "B罩杯",
         "H罩杯"
       ],
-      "bio": null,
-      "bio_lang": null,
+      "bio": "Idiotic minds think alike; great minds think for themselves. Some people follow everyone else like sheep, but Tyra is different; she’s fiercely independent and refuses to blindly obey orders. Only just 18, Tyra is filled with the rebelliousness of the young and will not automatically kneel to authority. She believes we should all be making our own decisions, and not simply be told what to do all the time. With English and Senegalese mixed heritage, Tyra has gorgeous skin tones and incredible proportions. This is a body that will live long in your memory. She loves the anarchic lyrics of hip-hop, the outsider status of skater culture and just hanging around causing trouble. Tyra is determined to forge her own path in life. And control her destiny. And if that involves sticking two fingers up to the world, then that’s just what she’ll do.",
+      "bio_lang": "en",
       "avatar": "https://stashdb.org/images/89b11f44-7069-4f04-a8c0-f025abc6c79a",
       "avatar_cn": null,
       "avatar_source_site": "stashdb",
       "homepage_url": "https://stashdb.org/performers/019f8251-1f61-7dcc-b54f-7c28deebacb2",
       "provider_ids": {
-        "StashDB": "019f8251-1f61-7dcc-b54f-7c28deebacb2"
+        "StashDB": "019f8251-1f61-7dcc-b54f-7c28deebacb2",
+        "TPDB": "8f8b603b-46a0-47cf-aff8-8db329d19d4e"
       },
       "popularity_rank": 71053,
       "status": "ok",
       "sources": {
         "javstash": true,
         "stashdb": true,
-        "tpdb": false,
+        "tpdb": true,
         "wiki": false,
         "wiki_en": false
       },
@@ -363928,6 +363929,91 @@
       "retry_after": null,
       "created_at": "2026-12-11T17:57:20Z",
       "scraped_at": "2026-12-11T17:57:20Z"
+    },
+    {
+      "key": "stashdb:01a264cd-fdd3-74e2-962a-209773475f5f",
+      "name": "Kristina Slut",
+      "name_original": null,
+      "aliases": [
+        "AdaltTina Kristina",
+        "KristinaSlut",
+        "KristinaSweet"
+      ],
+      "gender": "female",
+      "birth_date": "1988-10-12",
+      "birth_date_source": "tpdb",
+      "birth_place": "俄罗斯",
+      "country": "RU",
+      "height_cm": 167,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2017,
+      "tags": [],
+      "bio": "I'm always ready for something new! hot, with a beautiful body, created and sexy, special holes, milf of fire!",
+      "bio_lang": "en",
+      "avatar": "https://stashdb.org/images/267c1692-5dcd-42ad-8862-86be0fd777b4",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a264cd-fdd3-74e2-962a-209773475f5f",
+      "provider_ids": {
+        "StashDB": "01a264cd-fdd3-74e2-962a-209773475f5f",
+        "TPDB": "080695c6-204e-4389-877d-e8533dcae0b7"
+      },
+      "status": "ok",
+      "sources": {
+        "stashdb": true,
+        "tpdb": true,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-12T16:47:50Z",
+      "scraped_at": "2026-12-12T16:47:50Z"
+    },
+    {
+      "key": "stashdb:01a265ed-c5f2-7248-98d7-71cb010c7c21",
+      "name": "Danibrzzy",
+      "name_original": null,
+      "aliases": [
+        "Sizzle",
+        "dani.brrzy"
+      ],
+      "gender": "female",
+      "birth_date": null,
+      "birth_year": 2004,
+      "birth_date_source": null,
+      "birth_place": "美国",
+      "country": "US",
+      "height_cm": 155,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": null,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/c6a83e60-8efe-4207-8e1e-eacca4e03f0f",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a265ed-c5f2-7248-98d7-71cb010c7c21",
+      "provider_ids": {
+        "StashDB": "01a265ed-c5f2-7248-98d7-71cb010c7c21"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-12T16:47:48Z",
+      "scraped_at": "2026-12-12T16:47:48Z"
     },
     {
       "key": "stashdb:01a2661e-077d-7ccb-827b-90fd027de865",
@@ -818308,6 +818394,44 @@
       "scraped_at": "2026-11-26T08:40:12Z"
     },
     {
+      "key": "stashdb:345cb146-a555-44aa-8fef-0f43ed802df0",
+      "name": "Alexandra",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": "巴西",
+      "country": "BR",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2004,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/72678204-8ef3-4e15-9e3b-22e66ca204ad",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/345cb146-a555-44aa-8fef-0f43ed802df0",
+      "provider_ids": {
+        "StashDB": "345cb146-a555-44aa-8fef-0f43ed802df0"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-12T16:49:20Z",
+      "scraped_at": "2026-12-12T16:49:20Z"
+    },
+    {
       "key": "stashdb:345dddb8-98d0-4ecd-9076-aee2c2eaea28",
       "name": "CurlyAnn",
       "name_original": null,
@@ -1018089,34 +1018213,37 @@
       "key": "stashdb:4abb4146-4341-4219-9aa7-53fdeb599549",
       "name": "Marcia",
       "name_original": null,
-      "aliases": [],
+      "aliases": [
+        "Marcia K"
+      ],
       "gender": "female",
       "birth_date": "1994-11-30",
       "birth_date_source": "javstash",
       "birth_place": "巴西",
       "country": "BR",
-      "height_cm": null,
+      "height_cm": 160,
       "weight_kg": null,
       "measurements": null,
       "measurements_unit": null,
       "cup_size": null,
       "career_start": 2007,
       "tags": [],
-      "bio": null,
-      "bio_lang": null,
+      "bio": "Marcia K. is a breathtaking gal with a deliciously curvy body. Seeing her fat ass on huge cocks will blow your mind. Her natural tits and massive nipples are a heavenly sight for everyone fucking her holes. Her fat ass jiggling will leave you drained and pleased.",
+      "bio_lang": "en",
       "avatar": "https://stashdb.org/images/d33d8209-34dc-4628-aa43-1cac7c0ba50d",
       "avatar_cn": null,
       "avatar_source_site": "stashdb",
       "homepage_url": "https://stashdb.org/performers/4abb4146-4341-4219-9aa7-53fdeb599549",
       "provider_ids": {
-        "StashDB": "4abb4146-4341-4219-9aa7-53fdeb599549"
+        "StashDB": "4abb4146-4341-4219-9aa7-53fdeb599549",
+        "TPDB": "e9ff19cd-ca52-4975-9852-8984dc1bec36"
       },
       "popularity_rank": 83060,
       "status": "ok",
       "sources": {
         "javstash": true,
         "stashdb": true,
-        "tpdb": false,
+        "tpdb": true,
         "wiki": false,
         "wiki_en": false
       },
@@ -2251422,6 +2251549,44 @@
       "scraped_at": "2026-11-26T03:08:41Z"
     },
     {
+      "key": "stashdb:d5d03e03-40a9-4819-aeaf-c75c65ea1cdd",
+      "name": "Violet",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": null,
+      "country": null,
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2022,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/d1689441-e978-49e3-be29-9891f1059e3c",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/d5d03e03-40a9-4819-aeaf-c75c65ea1cdd",
+      "provider_ids": {
+        "StashDB": "d5d03e03-40a9-4819-aeaf-c75c65ea1cdd"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-12T16:49:20Z",
+      "scraped_at": "2026-12-12T16:49:20Z"
+    },
+    {
       "key": "stashdb:d5d0ec6a-13c1-42c6-8e98-9c72cec6ad77",
       "name": "Mellow Maloni",
       "name_original": null,
@@ -2356454,6 +2356619,45 @@
       "retry_after": null,
       "created_at": "2026-11-25T15:32:01Z",
       "scraped_at": "2026-11-25T15:32:01Z"
+    },
+    {
+      "key": "stashdb:e19e524d-6577-45f2-aea9-0611a799129e",
+      "name": "Valentina",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_year": 1978,
+      "birth_date_source": null,
+      "birth_place": "UA",
+      "country": "UA",
+      "height_cm": 179,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2003,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/3821c020-4118-4def-a977-cc7e507b1dbb",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/e19e524d-6577-45f2-aea9-0611a799129e",
+      "provider_ids": {
+        "StashDB": "e19e524d-6577-45f2-aea9-0611a799129e"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-12T16:49:24Z",
+      "scraped_at": "2026-12-12T16:49:24Z"
     },
     {
       "key": "stashdb:e19fd620-76e9-49e9-b495-f14a37608b12",
@@ -2583915,6 +2584119,44 @@
       "retry_after": null,
       "created_at": "2026-11-25T14:53:14Z",
       "scraped_at": "2026-11-25T14:53:14Z"
+    },
+    {
+      "key": "stashdb:fb3b18b9-b152-4c0b-bba6-137372471165",
+      "name": "Christina",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": "AR",
+      "country": "AR",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2002,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/985483fd-5af9-4e09-a3dd-9f55854cc9f1",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/fb3b18b9-b152-4c0b-bba6-137372471165",
+      "provider_ids": {
+        "StashDB": "fb3b18b9-b152-4c0b-bba6-137372471165"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-12T16:49:19Z",
+      "scraped_at": "2026-12-12T16:49:19Z"
     },
     {
       "key": "stashdb:fb3c666f-ea4c-49db-971d-178012511f5b",
