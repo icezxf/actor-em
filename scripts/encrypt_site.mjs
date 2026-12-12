@@ -37,6 +37,9 @@ const SITE = siteIdx >= 0 ? args[siteIdx + 1] : "site";
 function walk(dir, out = []) {
   for (const ent of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, ent.name);
+    // gfriends 候选图索引只是「名字→公开图片URL」映射（图片本身在公开仓库），
+    // 不含演员档案数据。保留明文，供 rust-em-cf 等下游直接读取，无需站点密码解密。
+    if (ent.isDirectory() && ent.name === 'gfriends') continue;
     if (ent.isDirectory()) walk(p, out);
     else if (ent.name.endsWith(".json")) out.push(p);
   }
