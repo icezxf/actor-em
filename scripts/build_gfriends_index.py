@@ -28,6 +28,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "site", "data", "gfriends")
+# 明文公开副本：gfriends 本身就是公开图库（演员名 → 公开图片 URL），
+# 没有隐私数据。单独放 site/public/ 供其他项目（rust-em-cf Worker）直接读，
+# 不走加密——这样对方不用配 SITE_PASSWORD，也不用每请求跑 PBKDF2。
+PUBLIC_DIR = os.path.join(ROOT, "site", "public", "gfriends")
 SHARDS = 128
 BASE = "https://raw.githubusercontent.com/gfriends/gfriends/master/Content/"
 
@@ -113,11 +117,16 @@ def main():
         shards[shard_of(name)][name] = urls
 
     os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(PUBLIC_DIR, exist_ok=True)
     total_bytes = 0
     for i, bucket in enumerate(shards):
+        raw = json.dumps(bucket, ensure_ascii=False, separators=(",", ":"))
         p = os.path.join(OUT_DIR, f"{i}.json")
         with open(p, "w", encoding="utf-8") as f:
-            json.dump(bucket, f, ensure_ascii=False, separators=(",", ":"))
+            f.write(raw)
+        # 明文副本（公开，无隐私）：rust-em-cf 等外部项目直接按名查候选图
+        with open(os.path.join(PUBLIC_DIR, f"{i}.json"), "w", encoding="utf-8") as f:
+            f.write(raw)
         total_bytes += os.path.getsize(p)
 
     multi = sum(1 for v in by_name.values() if len(v) > 1)

@@ -69,11 +69,15 @@ function main() {
     }
   }
 
+  // 只加密 site/data（演员库/详情/头像索引等敏感数据）。
+  // site/public 是刻意公开的明文副本（目前是 gfriends 候选图：公开图库、无隐私），
+  // 供其他项目直接读取——不加密，也不要在这里扫描。
+  const dataDir = join(SITE, "data");
   let files;
   try {
-    files = walk(SITE);
+    files = walk(dataDir);
   } catch {
-    console.error(`站点目录不存在：${SITE}`);
+    console.error(`数据目录不存在：${dataDir}`);
     process.exit(1);
   }
   if (!files.length) {
