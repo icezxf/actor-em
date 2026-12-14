@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-13T15:48:13Z",
-  "count": 62610,
+  "generated_at": "2026-12-14T17:27:22Z",
+  "count": 62624,
   "actors": [
     {
       "key": "javstash:2b231b15-e112-453a-b0e9-9b357ac1eeee",
@@ -364694,6 +364694,578 @@
       "scraped_at": "2026-12-13T15:46:37Z"
     },
     {
+      "key": "stashdb:01a26ea9-8f41-79ed-8f43-2d9323761b5b",
+      "name": "Marceline",
+      "name_original": null,
+      "aliases": [
+        "Marseline"
+      ],
+      "gender": "female",
+      "birth_date": null,
+      "birth_year": 2000,
+      "birth_date_source": null,
+      "birth_place": "UA",
+      "country": "UA",
+      "height_cm": 170,
+      "weight_kg": null,
+      "measurements": "34B-24-35",
+      "measurements_unit": "in",
+      "cup_size": "B",
+      "career_start": 2025,
+      "tags": [
+        "B罩杯"
+      ],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/dd2ed754-9211-4a8c-97b8-632930d03521",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a26ea9-8f41-79ed-8f43-2d9323761b5b",
+      "provider_ids": {
+        "StashDB": "01a26ea9-8f41-79ed-8f43-2d9323761b5b"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:46Z",
+      "scraped_at": "2026-12-14T17:25:46Z"
+    },
+    {
+      "key": "stashdb:01a2701c-112a-7ed5-92a7-bc11ec212cd7",
+      "name": "Samantha Paris",
+      "name_original": null,
+      "aliases": [
+        "Dr Paris",
+        "MISTRESS SAMANTHA PARIS"
+      ],
+      "gender": "female",
+      "birth_date": "1989-09-13",
+      "birth_date_source": "javstash",
+      "birth_place": null,
+      "country": null,
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2019,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/1c724b86-cda6-4904-a400-f9f4fd53c654",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a2701c-112a-7ed5-92a7-bc11ec212cd7",
+      "provider_ids": {
+        "StashDB": "01a2701c-112a-7ed5-92a7-bc11ec212cd7",
+        "TPDB": "66e218b1-0384-47e5-bcc4-b62bf3d903e1"
+      },
+      "status": "ok",
+      "sources": {
+        "javstash": true,
+        "stashdb": true,
+        "tpdb": true,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:46Z",
+      "scraped_at": "2026-12-14T17:25:46Z"
+    },
+    {
+      "key": "stashdb:01a27063-1682-7d99-a456-38c3c4389f74",
+      "name": "Curvy Sharon",
+      "name_original": null,
+      "aliases": [
+        "Sharon Taylor"
+      ],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": "美国",
+      "country": "US",
+      "height_cm": 170,
+      "weight_kg": null,
+      "measurements": "42HH-39-53",
+      "measurements_unit": "in",
+      "cup_size": "HH",
+      "career_start": null,
+      "tags": [
+        "HH罩杯"
+      ],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/08112a4c-ea22-4144-b9ba-2bf287c284b9",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a27063-1682-7d99-a456-38c3c4389f74",
+      "provider_ids": {
+        "StashDB": "01a27063-1682-7d99-a456-38c3c4389f74"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:46Z",
+      "scraped_at": "2026-12-14T17:25:46Z"
+    },
+    {
+      "key": "stashdb:01a27092-d960-7665-ae1b-55828110d542",
+      "name": "MissAlyse",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_year": 1998,
+      "birth_date_source": null,
+      "birth_place": "美国",
+      "country": "US",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2022,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/da2529e8-d8fe-4004-ab28-49b7c73ec417",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a27092-d960-7665-ae1b-55828110d542",
+      "provider_ids": {
+        "StashDB": "01a27092-d960-7665-ae1b-55828110d542"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:46Z",
+      "scraped_at": "2026-12-14T17:25:46Z"
+    },
+    {
+      "key": "stashdb:01a270bb-af32-777f-8a0b-24aaa721f45c",
+      "name": "Ginger Bunny",
+      "name_original": null,
+      "aliases": [
+        "GingerBunny",
+        "GingerBunny18",
+        "collegegirlsofficial"
+      ],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": "美国",
+      "country": "US",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2023,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/5cd0b48d-f6a3-4370-9ee4-cb1db4475521",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a270bb-af32-777f-8a0b-24aaa721f45c",
+      "provider_ids": {
+        "StashDB": "01a270bb-af32-777f-8a0b-24aaa721f45c"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:46Z",
+      "scraped_at": "2026-12-14T17:25:46Z"
+    },
+    {
+      "key": "stashdb:01a27160-78f1-733c-b8c6-199b974ab706",
+      "name": "Lauretta BrokenDoll",
+      "name_original": null,
+      "aliases": [
+        "Lauretta"
+      ],
+      "gender": "female",
+      "birth_date": null,
+      "birth_year": 1988,
+      "birth_date_source": null,
+      "birth_place": "意大利",
+      "country": "IT",
+      "height_cm": 168,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2020,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/c55fc555-8345-4ea0-98e0-97c84281b69e",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a27160-78f1-733c-b8c6-199b974ab706",
+      "provider_ids": {
+        "StashDB": "01a27160-78f1-733c-b8c6-199b974ab706"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:46Z",
+      "scraped_at": "2026-12-14T17:25:46Z"
+    },
+    {
+      "key": "stashdb:01a27228-f4a8-7bae-8ab7-5279bda6041c",
+      "name": "Melika",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": "俄罗斯",
+      "country": "RU",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": null,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/beec2189-1963-4d06-b1a8-e8a82ef23950",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a27228-f4a8-7bae-8ab7-5279bda6041c",
+      "provider_ids": {
+        "StashDB": "01a27228-f4a8-7bae-8ab7-5279bda6041c",
+        "TPDB": "d4682e75-e582-48f3-a5bc-2846c7bae7fe"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": true,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:45Z",
+      "scraped_at": "2026-12-14T17:25:45Z"
+    },
+    {
+      "key": "stashdb:01a27251-2931-7718-adac-b03da6852953",
+      "name": "IndiscreetHotAndFit",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": "1986-01-09",
+      "birth_date_source": "stashdb",
+      "birth_place": null,
+      "country": null,
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2021,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/3ccf0125-878f-47d2-82be-e694f29bbd96",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a27251-2931-7718-adac-b03da6852953",
+      "provider_ids": {
+        "StashDB": "01a27251-2931-7718-adac-b03da6852953"
+      },
+      "status": "ok",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:44Z",
+      "scraped_at": "2026-12-14T17:25:44Z"
+    },
+    {
+      "key": "stashdb:01a27378-3cfe-7200-92d4-2fa46dd7f24e",
+      "name": "Eat mah apples",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": "1993-12-14",
+      "birth_date_source": "stashdb",
+      "birth_place": "美国",
+      "country": "US",
+      "height_cm": 163,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": null,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/f7755c65-cefe-4a3f-a364-70ccb992be42",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a27378-3cfe-7200-92d4-2fa46dd7f24e",
+      "provider_ids": {
+        "StashDB": "01a27378-3cfe-7200-92d4-2fa46dd7f24e"
+      },
+      "status": "ok",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:44Z",
+      "scraped_at": "2026-12-14T17:25:44Z"
+    },
+    {
+      "key": "stashdb:01a2740f-5f96-702b-96d8-ab1aaa7fa5ad",
+      "name": "Jenna Lee",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": "英国",
+      "country": "GB",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": "36B-25-37",
+      "measurements_unit": "in",
+      "cup_size": "B",
+      "career_start": 2003,
+      "tags": [
+        "B罩杯"
+      ],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/40c18562-2b84-45c5-9ba1-497dd234ed12",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a2740f-5f96-702b-96d8-ab1aaa7fa5ad",
+      "provider_ids": {
+        "StashDB": "01a2740f-5f96-702b-96d8-ab1aaa7fa5ad",
+        "TPDB": "c62b0edb-8be0-490a-a63a-deade56577dc"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": true,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:46Z",
+      "scraped_at": "2026-12-14T17:25:46Z"
+    },
+    {
+      "key": "stashdb:01a27439-0bea-7097-bfe1-638630ac8e80",
+      "name": "Milena Rodrigues",
+      "name_original": null,
+      "aliases": [
+        "Milena Rodrogues"
+      ],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": "巴西",
+      "country": "BR",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": null,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/440c88df-3cf6-41ef-bb54-aac42357198c",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a27439-0bea-7097-bfe1-638630ac8e80",
+      "provider_ids": {
+        "StashDB": "01a27439-0bea-7097-bfe1-638630ac8e80",
+        "TPDB": "5d4ff4fe-23fc-4f4c-8ee1-d660768298d9"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": true,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:46Z",
+      "scraped_at": "2026-12-14T17:25:46Z"
+    },
+    {
+      "key": "stashdb:01a2746b-4f31-7919-9d2d-cd2d0af4b726",
+      "name": "SweetKristi",
+      "name_original": null,
+      "aliases": [
+        "StraponHERE",
+        "Sweet Kristi"
+      ],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": null,
+      "country": null,
+      "height_cm": 160,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2023,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/0609999f-7288-4125-8767-5a88a3215657",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a2746b-4f31-7919-9d2d-cd2d0af4b726",
+      "provider_ids": {
+        "StashDB": "01a2746b-4f31-7919-9d2d-cd2d0af4b726"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:45Z",
+      "scraped_at": "2026-12-14T17:25:45Z"
+    },
+    {
+      "key": "stashdb:01a27493-a5f3-7e95-ab72-14e72906a9e2",
+      "name": "Casey Clark",
+      "name_original": null,
+      "aliases": [
+        "Caseylikestotrip",
+        "Curious_casey1"
+      ],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": "美国",
+      "country": "US",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": null,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/64ee31da-7e25-49eb-b9e5-487244455e82",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a27493-a5f3-7e95-ab72-14e72906a9e2",
+      "provider_ids": {
+        "StashDB": "01a27493-a5f3-7e95-ab72-14e72906a9e2"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:45Z",
+      "scraped_at": "2026-12-14T17:25:45Z"
+    },
+    {
+      "key": "stashdb:01a27494-09b5-7b39-8294-42f1fa1fe1e5",
+      "name": "Angel Coelho",
+      "name_original": null,
+      "aliases": [
+        "Angel Big B",
+        "Angel Coelho big mamas",
+        "Angel24coelho",
+        "AngelCoelho24"
+      ],
+      "gender": "female",
+      "birth_date": "1998-01-07",
+      "birth_date_source": "stashdb",
+      "birth_place": "巴西",
+      "country": "BR",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": null,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/b1e7cb30-1f9c-4019-9daa-7f8cd8153cad",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a27494-09b5-7b39-8294-42f1fa1fe1e5",
+      "provider_ids": {
+        "StashDB": "01a27494-09b5-7b39-8294-42f1fa1fe1e5"
+      },
+      "status": "ok",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-14T17:25:44Z",
+      "scraped_at": "2026-12-14T17:25:44Z"
+    },
+    {
       "key": "stashdb:01a292cd-5305-4f88-8ab9-5178b6376ac9",
       "name": "Karmen",
       "name_original": null,
@@ -719654,7 +720226,6 @@
       "name": "Jenna Ashley",
       "name_original": null,
       "aliases": [
-        "Jenna Lee",
         "Jenna Leigh",
         "Jenna Lohan",
         "Jenny Ashley"
@@ -825956,7 +826527,6 @@
         "Lily L",
         "Magali O",
         "Marta D",
-        "Melika",
         "Phroliva Polina",
         "Phrolova Polina",
         "Polina C"
@@ -1532324,8 +1532894,7 @@
       "name": "Jeanna Lee",
       "name_original": null,
       "aliases": [
-        "Jeanna",
-        "Jenna Lee"
+        "Jeanna"
       ],
       "gender": "female",
       "birth_date": null,
@@ -2173542,7 +2174111,8 @@
       "name_original": null,
       "aliases": [
         "Vanessa V",
-        "Resi"
+        "Resi",
+        "Milly K"
       ],
       "gender": "female",
       "birth_date": "1987-05-25",
@@ -2173551,26 +2174121,29 @@
       "country": "LT",
       "height_cm": 169,
       "weight_kg": null,
-      "measurements": null,
-      "measurements_unit": null,
-      "cup_size": null,
-      "career_start": null,
-      "tags": [],
-      "bio": null,
-      "bio_lang": null,
+      "measurements": "32B-24-34",
+      "measurements_unit": "in",
+      "cup_size": "B",
+      "career_start": 2022,
+      "tags": [
+        "B罩杯"
+      ],
+      "bio": "Julia is a sweet and beautiful dark-haired cutie who is always ready to play sex games with her favorite toys. Every time she has a chance, she takes off her tiny panties and teases her pink clit with her talented and gentle fingers.",
+      "bio_lang": "en",
       "avatar": "https://stashdb.org/images/b32e3fcc-0458-43ff-9f80-fc8ddd7529ca",
       "avatar_cn": null,
       "avatar_source_site": "stashdb",
       "homepage_url": "https://stashdb.org/performers/ccdca350-1ade-45ff-89b3-06ffd93da662",
       "provider_ids": {
-        "StashDB": "ccdca350-1ade-45ff-89b3-06ffd93da662"
+        "StashDB": "ccdca350-1ade-45ff-89b3-06ffd93da662",
+        "TPDB": "e2572959-fb25-46b5-b17f-6bc071d48bb1"
       },
       "popularity_rank": 91723,
       "status": "ok",
       "sources": {
         "javstash": true,
         "stashdb": true,
-        "tpdb": false,
+        "tpdb": true,
         "wiki": false,
         "wiki_en": false
       },
