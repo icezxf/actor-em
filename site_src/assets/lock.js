@@ -68,7 +68,7 @@
 
   // ---------- 换头像：直接调 Worker，不再开 issue ----------
   // 用站点密码算 HMAC 签名（不发明文密码），Worker 校验后触发 GitHub Actions。
-  var PICK_ENDPOINT = 'https://actor-em-tg.2435817633.workers.dev/pick-avatar';
+  var PICK_ENDPOINT = 'https://actor-em-pages-pick.2435817633.workers.dev/pick-avatar';
 
   function bytesToB64(buf) {
     var b = new Uint8Array(buf), s = '';
