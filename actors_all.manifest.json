@@ -1,17 +1,17 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-20T07:55:49Z",
-  "count": 82433,
+  "generated_at": "2026-12-21T08:56:31Z",
+  "count": 82529,
   "by_status": {
-    "ok": 40477,
-    "partial": 39451,
+    "ok": 40485,
+    "partial": 39539,
     "skipped": 196,
     "no_source": 2307,
     "failed": 2
   },
   "sources": {
-    "jp": 19205,
-    "eu": 63243,
+    "jp": 19204,
+    "eu": 63340,
     "overlap": 15
   }
 }
