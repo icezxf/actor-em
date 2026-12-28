@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-27T08:32:31Z",
-  "count": 63677,
+  "generated_at": "2026-12-28T09:52:15Z",
+  "count": 63685,
   "actors": [
     {
       "key": "javstash:2b231b15-e112-453a-b0e9-9b357ac1eeee",
@@ -161734,14 +161734,15 @@
       "avatar_source_site": "stashdb",
       "homepage_url": "https://stashdb.org/performers/019e4482-5115-7a42-a08b-74fd1f925486",
       "provider_ids": {
-        "StashDB": "019e4482-5115-7a42-a08b-74fd1f925486"
+        "StashDB": "019e4482-5115-7a42-a08b-74fd1f925486",
+        "TPDB": "f1b38b00-c500-4f5a-b61d-ff3058b81e96"
       },
       "popularity_rank": 64862,
       "status": "ok",
       "sources": {
         "javstash": true,
         "stashdb": true,
-        "tpdb": false,
+        "tpdb": true,
         "wiki": false,
         "wiki_en": false
       },
@@ -390714,13 +390715,15 @@
       "birth_date_source": "javstash",
       "birth_place": "CZ",
       "country": "CZ",
-      "height_cm": null,
+      "height_cm": 159,
       "weight_kg": null,
-      "measurements": null,
-      "measurements_unit": null,
-      "cup_size": null,
+      "measurements": "34F-24-33",
+      "measurements_unit": "in",
+      "cup_size": "F",
       "career_start": 2001,
-      "tags": [],
+      "tags": [
+        "F罩杯"
+      ],
       "bio": null,
       "bio_lang": null,
       "avatar": "https://stashdb.org/images/3b1a402b-07c7-45e1-bf84-dde6d9bb7743",
@@ -390728,13 +390731,14 @@
       "avatar_source_site": "stashdb",
       "homepage_url": "https://stashdb.org/performers/01a299b0-91be-701e-9359-be29a2906ec6",
       "provider_ids": {
-        "StashDB": "01a299b0-91be-701e-9359-be29a2906ec6"
+        "StashDB": "01a299b0-91be-701e-9359-be29a2906ec6",
+        "TPDB": "7969ac4f-37df-4c14-977c-c0c6b15581d7"
       },
       "status": "ok",
       "sources": {
         "javstash": true,
         "stashdb": true,
-        "tpdb": false,
+        "tpdb": true,
         "wiki": false,
         "wiki_en": false
       },
@@ -397829,6 +397833,45 @@
       "scraped_at": "2026-12-27T08:30:28Z"
     },
     {
+      "key": "stashdb:01a2b022-8d61-7f4a-a05d-78f9c06b1b8a",
+      "name": "Tree",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": null,
+      "country": null,
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2019,
+      "tags": [],
+      "bio": "Died: July 2, 2017 (Medical)",
+      "bio_lang": "en",
+      "avatar": "https://stashdb.org/images/38403066-f8ea-4545-9deb-9ec036280d17",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a2b022-8d61-7f4a-a05d-78f9c06b1b8a",
+      "provider_ids": {
+        "StashDB": "01a2b022-8d61-7f4a-a05d-78f9c06b1b8a",
+        "TPDB": "d2e2e9b8-fd61-4070-baa0-674c438ac953"
+      },
+      "status": "ok",
+      "sources": {
+        "stashdb": true,
+        "tpdb": true,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-28T09:50:34Z",
+      "scraped_at": "2026-12-28T09:50:34Z"
+    },
+    {
       "key": "stashdb:01a2b028-5239-78a1-bfdb-9a9c5b4c8b1c",
       "name": "Vander",
       "name_original": null,
@@ -398215,6 +398258,45 @@
       "scraped_at": "2026-12-27T08:30:25Z"
     },
     {
+      "key": "stashdb:01a2b032-97b4-72bd-90f6-155cee58b178",
+      "name": "Jazzman",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": "1987-06-18",
+      "birth_date_source": "tpdb",
+      "birth_place": null,
+      "country": null,
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2010,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/6f172956-f644-4cf6-b74a-73e002242d3f",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a2b032-97b4-72bd-90f6-155cee58b178",
+      "provider_ids": {
+        "StashDB": "01a2b032-97b4-72bd-90f6-155cee58b178",
+        "TPDB": "75518161-c067-427c-9cea-9d7db5e4435b"
+      },
+      "status": "ok",
+      "sources": {
+        "stashdb": true,
+        "tpdb": true,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-28T09:50:33Z",
+      "scraped_at": "2026-12-28T09:50:33Z"
+    },
+    {
       "key": "stashdb:01a2b033-1a04-70fb-908e-5a89b60e0dae",
       "name": "Kelly Everts",
       "name_original": null,
@@ -398332,6 +398414,129 @@
       "scraped_at": "2026-12-27T08:30:25Z"
     },
     {
+      "key": "stashdb:01a2b037-cc35-764b-b7a1-a382fd1cc1b0",
+      "name": "Stone",
+      "name_original": null,
+      "aliases": [
+        "Jenifer Stone",
+        "Jeniffer Stone"
+      ],
+      "gender": "female",
+      "birth_date": "1981-07-09",
+      "birth_date_source": "tpdb",
+      "birth_place": "美国",
+      "country": "US",
+      "height_cm": 165,
+      "weight_kg": 58,
+      "measurements": "34B-25-36",
+      "measurements_unit": "in",
+      "cup_size": "B",
+      "career_start": 2015,
+      "tags": [
+        "B罩杯"
+      ],
+      "bio": "Jennifer Stone is a sexy 20 year old newbie to the porn industry. This all natural babe comes from Missouri. She is 53 and measures 32-28-34 and has multiple tattoos and snake bite piercings. Jennifer Stone has a sweet innocent look thats so perfect while shes giving a blowjob on film. Before starting in porn, she was a dancer for three years. Jennifers first shoot with BangBros was for BigTitsRoundAsses.",
+      "bio_lang": "en",
+      "avatar": "https://stashdb.org/images/82408ad4-8a3f-4dce-94d4-43839c6e7bdf",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a2b037-cc35-764b-b7a1-a382fd1cc1b0",
+      "provider_ids": {
+        "StashDB": "01a2b037-cc35-764b-b7a1-a382fd1cc1b0",
+        "TPDB": "be0ce535-0d18-4e94-92d6-51ce5390141b"
+      },
+      "status": "ok",
+      "sources": {
+        "stashdb": true,
+        "tpdb": true,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-28T09:50:33Z",
+      "scraped_at": "2026-12-28T09:50:33Z"
+    },
+    {
+      "key": "stashdb:01a2b038-8b87-7d64-a262-12f11c053779",
+      "name": "Taylor Sumers",
+      "name_original": null,
+      "aliases": [
+        "Taylor Summers"
+      ],
+      "gender": "female",
+      "birth_date": "1980-08-31",
+      "birth_date_source": "stashdb",
+      "birth_place": "美国",
+      "country": "US",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 2003,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/6db26268-5042-4356-a88a-1b4c196d143f",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a2b038-8b87-7d64-a262-12f11c053779",
+      "provider_ids": {
+        "StashDB": "01a2b038-8b87-7d64-a262-12f11c053779",
+        "TPDB": "e10f3498-5e52-4871-bf55-661b1e70c871"
+      },
+      "status": "ok",
+      "sources": {
+        "stashdb": true,
+        "tpdb": true,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-28T09:50:32Z",
+      "scraped_at": "2026-12-28T09:50:32Z"
+    },
+    {
+      "key": "stashdb:01a2b039-5411-737c-b0bb-37c07ee85cc6",
+      "name": "Michele Drumond",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": "巴西",
+      "country": "BR",
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": 1984,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/35b2c10f-ed21-4f42-b44e-1c9962707cb7",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a2b039-5411-737c-b0bb-37c07ee85cc6",
+      "provider_ids": {
+        "StashDB": "01a2b039-5411-737c-b0bb-37c07ee85cc6"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-28T09:50:34Z",
+      "scraped_at": "2026-12-28T09:50:34Z"
+    },
+    {
       "key": "stashdb:01a2b37a-682c-799f-b448-cf0c1f08b84e",
       "name": "Lina Lovelace",
       "name_original": null,
@@ -398371,6 +398576,44 @@
       "scraped_at": "2026-12-27T08:30:27Z"
     },
     {
+      "key": "stashdb:01a2b434-63c4-7e4b-bce7-621dcfac5269",
+      "name": "Sasha (JacquieEtMichelTV )",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": null,
+      "country": null,
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": null,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/c370621f-c0d7-40aa-9645-580faca33466",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a2b434-63c4-7e4b-bce7-621dcfac5269",
+      "provider_ids": {
+        "StashDB": "01a2b434-63c4-7e4b-bce7-621dcfac5269"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-28T09:50:35Z",
+      "scraped_at": "2026-12-28T09:50:35Z"
+    },
+    {
       "key": "stashdb:01a2b677-90da-7c04-91c6-2299d5884433",
       "name": "Babygirlokok",
       "name_original": null,
@@ -398407,6 +398650,49 @@
       "retry_after": null,
       "created_at": "2026-12-27T08:30:24Z",
       "scraped_at": "2026-12-27T08:30:24Z"
+    },
+    {
+      "key": "stashdb:01a2b79c-0e16-7f19-b3bc-e74321e70fe3",
+      "name": "Rachel McDonald",
+      "name_original": null,
+      "aliases": [
+        "Rachel Mcdonald"
+      ],
+      "gender": "female",
+      "birth_date": "1989-03-30",
+      "birth_date_source": "stashdb",
+      "birth_place": "英国",
+      "country": "GB",
+      "height_cm": 160,
+      "weight_kg": 51,
+      "measurements": "32D-23-32",
+      "measurements_unit": "in",
+      "cup_size": "D",
+      "career_start": 2014,
+      "tags": [
+        "D罩杯"
+      ],
+      "bio": "Our very own Natural queen. Rachel has to be one of those that exist as a modern day angel. She's perfectly formed and a model that takes pride in her work. She has that inner sex appeal that just hooks you",
+      "bio_lang": "en",
+      "avatar": "https://stashdb.org/images/9e95161b-811f-47fb-a42f-87285af1130c",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/01a2b79c-0e16-7f19-b3bc-e74321e70fe3",
+      "provider_ids": {
+        "StashDB": "01a2b79c-0e16-7f19-b3bc-e74321e70fe3",
+        "TPDB": "5f776388-6f09-4fac-acc9-2c65fadb0b72"
+      },
+      "status": "ok",
+      "sources": {
+        "stashdb": true,
+        "tpdb": true,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-28T09:50:32Z",
+      "scraped_at": "2026-12-28T09:50:32Z"
     },
     {
       "key": "stashdb:01a328b9-d8a9-4ece-af27-ae979407a3cc",
@@ -533788,6 +534074,44 @@
       "retry_after": null,
       "created_at": "2026-11-26T11:07:43Z",
       "scraped_at": "2026-11-26T11:07:43Z"
+    },
+    {
+      "key": "stashdb:10d50061-16b1-4f33-825c-9cdc1ce7fb74",
+      "name": "Summer",
+      "name_original": null,
+      "aliases": [],
+      "gender": "female",
+      "birth_date": null,
+      "birth_date_source": null,
+      "birth_place": null,
+      "country": null,
+      "height_cm": null,
+      "weight_kg": null,
+      "measurements": null,
+      "measurements_unit": null,
+      "cup_size": null,
+      "career_start": null,
+      "tags": [],
+      "bio": null,
+      "bio_lang": null,
+      "avatar": "https://stashdb.org/images/888d7a4c-5e7b-49c0-890c-d999396175bc",
+      "avatar_cn": null,
+      "avatar_source_site": "stashdb",
+      "homepage_url": "https://stashdb.org/performers/10d50061-16b1-4f33-825c-9cdc1ce7fb74",
+      "provider_ids": {
+        "StashDB": "10d50061-16b1-4f33-825c-9cdc1ce7fb74"
+      },
+      "status": "partial",
+      "sources": {
+        "stashdb": true,
+        "tpdb": false,
+        "wiki": false,
+        "wiki_en": false
+      },
+      "fail_count": 0,
+      "retry_after": null,
+      "created_at": "2026-12-28T09:51:45Z",
+      "scraped_at": "2026-12-28T09:51:45Z"
     },
     {
       "key": "stashdb:10d633a3-fb4b-4c7b-af86-2aa71644e6db",
